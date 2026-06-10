@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariscos Camarena | Menú Digital</title>
+  <style>
+    :root {
+      --bg: #f5f8fb;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-strong: #ffffff;
+      --text: #042033;
+      --text-muted: #5d7188;
+      --accent: #0a5c78;
+      --accent-soft: #70c1d1;
+      --gold: #f7b32b;
+      --deep: #112d3d;
+      --border: rgba(10, 92, 120, 0.12);
+      --shadow: 0 18px 50px rgba(4, 32, 51, 0.12);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(112,193,209,0.24), transparent 24%),
+                  radial-gradient(circle at bottom right, rgba(247,179,43,0.12), transparent 20%),
+                  linear-gradient(180deg, #f8fbff 0%, #eff6fb 45%, #d8e9f4 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.7), transparent 18%),
+                        radial-gradient(circle at 80% 15%, rgba(255,255,255,0.55), transparent 16%),
+                        radial-gradient(circle at 50% 85%, rgba(255,255,255,0.18), transparent 22%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 80px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 24px;
+      padding: 36px 32px 42px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,248,253,0.9));
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(112,193,209,0.12), transparent 14%),
+                        radial-gradient(circle at 80% 80%, rgba(10,92,120,0.08), transparent 13%);
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #49a4b057;
+      padding: 22px 26px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(10px);
+      max-width: 430px;
+      box-shadow: 0 12px 30px rgba(4,32,51,0.08);
+    }
+
+    .hero-logo img {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      border-radius: 22px;
+      background: #ffffff;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.85);
+    }
+
+    .search-panel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      max-width: 720px;
+      background: rgba(255,255,255,0.95);
+      padding: 14px 16px;
+      border-radius: 24px;
+      border: 1px solid rgba(10,92,120,0.14);
+      box-shadow: 0 16px 28px rgba(4,32,51,0.08);
+    }
+
+    .search-panel input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(10,92,120,0.16);
+      font-size: 1rem;
+      color: var(--deep);
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+      background: rgba(255,255,255,0.96);
+    }
+
+    .search-panel input:focus {
+      border-color: rgba(10,92,120,0.35);
+      box-shadow: 0 0 0 4px rgba(10,92,120,0.08);
+    }
+
+    .search-panel button {
+      min-width: 140px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #098ea8, #1d78ff);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .search-panel button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(9, 142, 168, 0.25);
+    }
+
+    .section {
+      margin-top: 28px;
+      padding: 0 0 12px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(10,92,120,0.1);
+      box-shadow: 0 18px 40px rgba(4,32,51,0.07);
+      overflow: hidden;
+      transition: border-color 300ms ease, transform 300ms ease;
+    }
+
+    .section:hover {
+      transform: translateY(-2px);
+      border-color: rgba(10,92,120,0.18);
+    }
+
+    .section-header {
+      position: relative;
+      padding: 24px 24px 18px;
+      cursor: pointer;
+    }
+
+    .section-header::after {
+      content: "+";
+      position: absolute;
+      inset: 24px 24px auto auto;
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: rgba(13, 87, 115, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent);
+      transition: transform 250ms ease, background 250ms ease;
+    }
+
+    .section.open .section-header::after {
+      transform: rotate(45deg);
+      background: rgba(10,92,120,0.15);
+      content: "+";
+    }
+
+    .section-header:hover::after {
+      background: rgba(10,92,120,0.16);
+    }
+
+    .section > .grid,
+    .section > .section-content,
+    .section > .section-hero {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 420ms ease, opacity 360ms ease;
+    }
+
+    .section.open > .grid,
+    .section.open > .section-content,
+    .section.open > .section-hero {
+      max-height: 2200px;
+      opacity: 1;
+    }
+
+    .section.hidden { display: none; }
+
+    .section.open .card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section.open .item-row {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn {
+      margin: 0;
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 18px 0 0;
+      max-width: 760px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 0.7rem 1rem;
+      background: rgba(10,92,120,0.09);
+      color: var(--accent);
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 124px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #098ea8);
+      color: #fff;
+      box-shadow: 0 16px 30px rgba(9, 142, 168, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.95);
+      color: var(--deep);
+      border: 1px solid rgba(10,92,120,0.14);
+      box-shadow: 0 12px 24px rgba(4,32,51,0.08);
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,248,253,0.8));
+      border: 1px solid rgba(10,92,120,0.1);
+      box-shadow: 0 20px 40px rgba(4,32,51,0.08);
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(247,179,43,0.15), transparent 24%),
+                  radial-gradient(circle at bottom right, rgba(10,92,120,0.12), transparent 24%);
+      pointer-events: none;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    .feature-card p {
+      margin: 0;
+      z-index: 1;
+      position: relative;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-top: 18px;
+      border-radius: 999px;
+      background: rgba(247,179,43,0.14);
+      color: #7a520e;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      z-index: 1;
+      position: relative;
+    }
+
+    .section {
+      margin-top: 44px;
+      padding: 0 0 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.7;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(10,92,120,0.18), rgba(247,179,43,0.17));
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 1.1rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(4, 32, 51, 0.08);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: transform 650ms ease, opacity 650ms ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card h3,
+    .card h4 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card .price {
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .card .item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(10,92,120,0.06);
+      padding-bottom: 12px;
+    }
+
+    .card .item-row:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+
+    .card small {
+      display: block;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: var(--deep);
+    }
+
+    .section-hero {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr 280px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    .section-hero p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .section-hero .hero-note {
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(10,92,120,0.08), rgba(247,179,43,0.08));
+      padding: 24px;
+      border: 1px solid rgba(10,92,120,0.1);
+      box-shadow: 0 18px 30px rgba(4,32,51,0.05);
+    }
+
+    .wave-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .wave-pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(10,92,120,0.08);
+      color: var(--deep);
+      font-weight: 700;
+      border: 1px solid rgba(10,92,120,0.1);
+    }
+
+    footer {
+      margin: 64px 0 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .page-shell {
+        width: min(95vw, 100% - 24px);
+      }
+      .hero {
+        padding: 24px 20px 28px;
+      }
+      .hero h1 {
+        font-size: clamp(1.8rem, 3.5vw, 3rem);
+      }
+      .featured-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-shell {
+        padding: 24px 0 60px;
+      }
+      .hero {
+        padding: 20px 16px 24px;
+        gap: 16px;
+      }
+      .hero-logo {
+        max-width: 100%;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+      .hero-logo img {
+        width: 90px;
+        height: 90px;
+      }
+      .hero h1 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+      }
+      .hero p {
+        font-size: 0.95rem;
+      }
+      .search-panel {
+        flex-direction: column;
+        max-width: 100%;
+      }
+      .search-panel input {
+        width: 100%;
+      }
+      .search-panel button {
+        width: 100%;
+      }
+      .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .feature-card {
+        padding: 20px;
+      }
+      .feature-card h3 {
+        font-size: 1rem;
+      }
+      .section {
+        margin-top: 20px;
+        border-radius: 20px;
+      }
+      .section-header {
+        padding: 16px 16px 14px;
+      }
+      .section-header h2 {
+        font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+      }
+      .section-header p {
+        font-size: 0.9rem;
+      }
+      .section-tag {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 0.95rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .card {
+        padding: 18px;
+      }
+      .card h3, .card h4 {
+        font-size: 1rem;
+      }
+      .item-row {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+      }
+      .btn {
+        min-width: 110px;
+        padding: 9px 14px;
+        font-size: 0.9rem;
+      }
+      .hero-buttons {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-shell {
+        width: calc(100% - 16px);
+        padding: 20px 0 50px;
+      }
+      .hero {
+        padding: 16px 14px 20px;
+      }
+      .hero-logo {
+        padding: 14px 16px;
+        gap: 10px;
+      }
+      .hero-logo img {
+        width: 75px;
+        height: 75px;
+        border-radius: 16px;
+        padding: 6px;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+      .hero p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .search-panel {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .search-panel input {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+      }
+      .search-panel button {
+        min-width: 90px;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+      .featured-grid {
+        margin-top: 18px;
+        gap: 12px;
+      }
+      .feature-card {
+        padding: 16px;
+      }
+      .feature-card h3 {
+        font-size: 0.95rem;
+      }
+      .feature-card p {
+        font-size: 0.85rem;
+      }
+      .feature-badge {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+      }
+      .section {
+        margin-top: 16px;
+        border-radius: 18px;
+      }
+      .section-header {
+        padding: 14px 14px 12px;
+      }
+      .section-header h2 {
+        font-size: 1.2rem;
+      }
+      .section-header p {
+        font-size: 0.85rem;
+      }
+      .section-tag {
+        width: 2.2rem;
+        height: 2.2rem;
+        font-size: 0.85rem;
+      }
+      .section-header::after {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        inset: 14px 14px auto auto;
+      }
+      .grid {
+        gap: 12px;
+      }
+      .card {
+        padding: 14px;
+      }
+      .card h3, .card h4 {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+      .item-row {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        gap: 12px;
+      }
+      .price {
+        font-size: 0.95rem;
+      }
+      footer {
+        font-size: 0.85rem;
+        margin: 40px 0 20px;
+      }
+      .btn {
+        min-width: 100px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero" id="top">
+      <div class="hero-logo">
+        <img src="logo.webp" alt="Logo Mariscos Camarena" />
+        <div>
+          <p class="eyebrow">Menú digital</p>
+          <strong style="display:block; font-size:1rem; color: var(--deep);">Mariscos Camarena</strong>
+        </div>
+      </div>
+
+      <div>
+        <h1>Descubre el menú de mariscos con alma mexicana</h1>
+        <p>Deleita tu paladar con una selección pensada por expertos: entradas frías, cocteles, tacos, cortes y especialidades de la casa acompañadas de una experiencia visual inspirada en el mar.</p>
+        <div class="hero-buttons">
+          <a href="#especialidades" class="btn btn-primary">Especiales de la casa</a>
+          <a href="#entradas" class="btn btn-secondary">Ir a secciones</a>
+        </div>
+        <div class="search-panel">
+          <input id="menu-search" type="search" placeholder="Buscar platillo, ingrediente o sección..." aria-label="Buscar menú" />
+          <button id="search-btn" type="button">Buscar</button>
+        </div>
+        <div class="featured-grid">
+          <article class="feature-card">
+            <h3>Aguachile Verde</h3>
+            <p>Un clásico vibrante con el equilibrio perfecto de chile, limón y frescura marina. Ideal para despertar el apetito.</p>
+            <span class="feature-badge">Recomendado</span>
+          </article>
+          <article class="feature-card">
+            <h3>Molcajete Mar</h3>
+            <p>Una experiencia familiar de camarón, atún, callo y pulpo con salsa especial. El corazón del menú para compartir.</p>
+            <span class="feature-badge">Estrella</span>
+          </article>
+          <article class="feature-card">
+            <h3>Pulpo a la Camarena</h3>
+            <p>Especialidad de la casa con sazón distintiva, acompañada de texturas suaves y un toque de limón fresco.</p>
+            <span class="feature-badge">Favorito</span>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <section class="section open" id="entradas">
+      <div class="section-header">
+        <span class="section-tag">01</span>
+        <div>
+          <h2>Entradas</h2>
+          <p>Comienza con platillos fríos y calientes que preparan al cliente para la variedad del menú.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="grid">
+        <article class="card">
+          <h3>Ordenes clásicas</h3>
+          <div class="item-row"><span>Ceviche</span><span class="price">105</span></div>
+          <div class="item-row"><span>Surimi</span><span class="price">125</span></div>
+          <div class="item-row"><span>Aguachile</span><span class="price">165</span></div>
+          <div class="item-row"><span>Aguachile Verde</span><span class="price">205</span></div>
+          <div class="item-row"><span>Marlín a la Vinagreta</span><span class="price">185</span></div>
+        </article>
+        <article class="card">
+          <h3>Mariscos para compartir</h3>
+          <div class="item-row"><span>Almeja Chocolata</span><span class="price">105</span></div>
+          <div class="item-row"><span>Paleta de Pulpo en Habanero</span><span class="price">205</span></div>
+          <div class="item-row"><span>Docena de Ostión en Concha</span><span class="price">165</span></div>
+          <div class="item-row"><span>Media Docena de Ostión en Concha</span><span class="price">95</span></div>
+          <div class="item-row"><span>Docena Ostión Camarena</span><span class="price">255</span></div>
+          <div class="item-row"><span>Media Docena Ostión Camarena</span><span class="price">135</span></div>
+          <div class="item-row"><span>Shot de Ostión</span><span class="price">65</span></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="botanas">
+      <div class="section-header">
+        <span class="section-tag">02</span>
+        <div>
+          <h2>Botanas</h2>
+          <p>Selección perfecta para compartir: botanas generosas con mariscos frescos y sabor intenso.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Botana Grande (3 ingredientes)</span><span class="price">$205</span></div>
+          <div class="item-row"><span>Botana Mediana (2 ingredientes)</span><span class="price">$165</span></div>
+          <div class="item-row"><span>Botana Familiar</span><span class="price">$405</span></div>
+          <div class="item-row"><span>Torre de Mariscos</span><span class="price">$255</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bebidas">
+      <div class="section-header">
+        <span class="section-tag">03</span>
+        <div>
+          <h2>Refrescos y cervezas</h2>
+          <p>Bebidas frías para acompañar el mar: refrescos clásicos, cervezas ligeras y preparados con estilo.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h4>Refrescos</h4>
+          <div class="item-row"><span>Coca-Cola</span><span class="price">$35</span></div>
+          <div class="item-row"><span>Squirt</span><span class="price">$30</span></div>
+          <div class="item-row"><span>Sidral</span><span class="price">$30</span></div>
+          <div class="item-row"><span>Fanta Naranja</span><span class="price">$30</span></div>
+          <div class="item-row"><span>Peñafiel Naranja</span><span class="price">$20</span></div>
+          <div class="item-row"><span>Sprite</span><span class="price">$30</span></div>
+          <div class="item-row"><span>Agua Mineral</span><span class="price">$35</span></div>
+        </article>
+        <article class="card">
+          <h4>Cervezas</h4>
+          <div class="item-row"><span>Corona</span><span class="price">$35</span></div>
+          <div class="item-row"><span>Corona Light</span><span class="price">$45</span></div>
+          <div class="item-row"><span>Victoria</span><span class="price">$35</span></div>
+          <div class="item-row"><span>Modelo</span><span class="price">$40</span></div>
+          <div class="item-row"><span>Zero</span><span class="price">$40</span></div>
+          <div class="item-row"><span>Negra Modelo</span><span class="price">$40</span></div>
+          <div class="item-row"><span>Michelada Chica</span><span class="price">$55</span></div>
+          <div class="item-row"><span>Michelada Grande</span><span class="price">$80</span></div>
+          <div class="item-row"><span>Michelada Especial</span><span class="price">$120</span></div>
+          <div class="item-row"><span>Clamato Preparado</span><span class="price">$45</span></div>
+          <div class="item-row"><span>V8 Preparado</span><span class="price">$45</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bebidas-preparadas">
+      <div class="section-header">
+        <span class="section-tag">04</span>
+        <div>
+          <h2>Bebidas preparadas</h2>
+          <p>Opciones refrescantes, desde aguas de sabor hasta cocteles suaves para acompañar cualquier platillo.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Agua de Sabor (Chica)</span><span class="price">$25</span></div>
+          <div class="item-row"><span>Agua de Sabor (Grande)</span><span class="price">$35</span></div>
+          <div class="item-row"><span>Jarra de Agua</span><span class="price">$85</span></div>
+          <div class="item-row"><span>Naranjada (Chica)</span><span class="price">$45</span></div>
+          <div class="item-row"><span>Naranjada (Grande)</span><span class="price">$65</span></div>
+          <div class="item-row"><span>Limonada (Chica)</span><span class="price">$45</span></div>
+          <div class="item-row"><span>Limonada (Grande)</span><span class="price">$65</span></div>
+          <div class="item-row"><span>Rusa (Chica)</span><span class="price">$45</span></div>
+          <div class="item-row"><span>Rusa (Grande)</span><span class="price">$65</span></div>
+          <div class="item-row"><span>Piña Colada</span><span class="price">$70</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tostadas">
+      <div class="section-header">
+        <span class="section-tag">05</span>
+        <div>
+          <h2>Tostadas</h2>
+          <p>Frescas, crujientes y llenas de sabor: las mejores opciones para un antojo marino rápido.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Camarón</span><span class="price">$85</span></div>
+          <div class="item-row"><span>Aguachile</span><span class="price">$85</span></div>
+          <div class="item-row"><span>Aguachile Verde</span><span class="price">$95</span></div>
+          <div class="item-row"><span>Pulpo</span><span class="price">$95</span></div>
+          <div class="item-row"><span>Ceviche</span><span class="price">$55</span></div>
+          <div class="item-row"><span>Surimi</span><span class="price">$65</span></div>
+          <div class="item-row"><span>Marlín</span><span class="price">$95</span></div>
+          <div class="item-row"><span>Atún</span><span class="price">$105</span></div>
+          <div class="item-row"><span>Callo de Hacha</span><span class="price">$135</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coctel-camaron">
+      <div class="section-header">
+        <span class="section-tag">06</span>
+        <div>
+          <h2>Coctel de Camarón</h2>
+          <p>Presentación en tres tamaños para que cada mesa elija la porción ideal.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Chico</span><span class="price">$85</span></div>
+          <div class="item-row"><span>Mediano</span><span class="price">$120</span></div>
+          <div class="item-row"><span>Grande</span><span class="price">$160</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="caldos-sopas">
+      <div class="section-header">
+        <span class="section-tag">07</span>
+        <div>
+          <h2>Caldos y sopas</h2>
+          <p>Opciones reconfortantes con el sabor tradicional de mar y acompañamientos clásicos.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h4>Caldo de Camarón</h4>
+          <div class="item-row"><span>Chico</span><span class="price">$105</span></div>
+          <div class="item-row"><span>Grande</span><span class="price">$135</span></div>
+        </article>
+        <article class="card">
+          <h4>Sopa de Mariscos</h4>
+          <div class="item-row"><span>Chico</span><span class="price">$115</span></div>
+          <div class="item-row"><span>Grande</span><span class="price">$155</span></div>
+        </article>
+        <article class="card">
+          <h4>Arroz</h4>
+          <div class="item-row"><span>Chico</span><span class="price">$20</span></div>
+          <div class="item-row"><span>Grande</span><span class="price">$35</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pescados">
+      <div class="section-header">
+        <span class="section-tag">08</span>
+        <div>
+          <h2>Pescados</h2>
+          <p>Especialidades de pesca local con precio variable según tamaño y frescura del día.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Mojarra</span><span class="price">Precio variable</span></div>
+          <div class="item-row"><span>Huachinango</span><span class="price">Precio variable</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu-infantil">
+      <div class="section-header">
+        <span class="section-tag">09</span>
+        <div>
+          <h2>Menú infantil</h2>
+          <p>Opciones suaves y completas para los pequeños, con acompañamientos clásicos.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h4>Hamburguesa de Res</h4>
+          <div class="item-row"><span>Sencilla</span><span class="price">$65</span></div>
+          <div class="item-row"><span>Con Papas</span><span class="price">$105</span></div>
+          <h4>Hamburguesa de Pollo</h4>
+          <div class="item-row"><span>Sencilla</span><span class="price">$65</span></div>
+          <div class="item-row"><span>Con Papas</span><span class="price">$100</span></div>
+          <h4>Hamburguesa de Camarón</h4>
+          <div class="item-row"><span>Sencilla</span><span class="price">$80</span></div>
+          <div class="item-row"><span>Con Papas</span><span class="price">$105</span></div>
+        </article>
+        <article class="card">
+          <h4>Complementos</h4>
+          <div class="item-row"><span>Orden de Papas a la Francesa</span><span class="price">$55</span></div>
+          <div class="item-row"><span>Dedos de Queso</span><span class="price">$85</span></div>
+          <div class="item-row"><span>Orden de Nuggets</span><span class="price">$90</span></div>
+          <div class="item-row"><span>Milanesa Infantil Chico</span><span class="price">$95</span></div>
+          <div class="item-row"><span>Milanesa Infantil Grande</span><span class="price">$130</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="camarones">
+      <div class="section-header">
+        <span class="section-tag">10</span>
+        <div>
+          <h2>Camarones</h2>
+          <p>Una oferta amplia con preparaciones clásicas y especiales que resaltan cada salsa y aliño.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Embarazados</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Rellenos</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Empanizados</span><span class="price">$155</span></div>
+          <div class="item-row"><span>Al Mojo de Ajo</span><span class="price">$155</span></div>
+          <div class="item-row"><span>Al Ajillo</span><span class="price">$155</span></div>
+          <div class="item-row"><span>A la Diabla</span><span class="price">$155</span></div>
+          <div class="item-row"><span>A la Veracruzana</span><span class="price">$155</span></div>
+          <div class="item-row"><span>Para Pelar</span><span class="price">$155</span></div>
+          <div class="item-row"><span>Caballito</span><span class="price">$155</span></div>
+          <div class="item-row"><span>Hawaianos</span><span class="price">$165</span></div>
+          <div class="item-row"><span>Emperador</span><span class="price">$165</span></div>
+          <div class="item-row"><span>Gratinados</span><span class="price">$165</span></div>
+          <div class="item-row"><span>A la Mantequilla</span><span class="price">$155</span></div>
+          <div class="item-row"><span>Al Coco</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Cucaracha</span><span class="price">$165</span></div>
+          <div class="item-row"><span>Almendrados</span><span class="price">$165</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="filetes">
+      <div class="section-header">
+        <span class="section-tag">11</span>
+        <div>
+          <h2>Filetes</h2>
+          <p>Filetes preparados en distintas salsas y estilos para quien busca una opción más elegante.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Empanizado</span><span class="price">$135</span></div>
+          <div class="item-row"><span>Al Ángel</span><span class="price">$165</span></div>
+          <div class="item-row"><span>A la Diabla</span><span class="price">$145</span></div>
+          <div class="item-row"><span>A la Veracruzana</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Relleno</span><span class="price">$185</span></div>
+          <div class="item-row"><span>Envuelto</span><span class="price">$185</span></div>
+          <div class="item-row"><span>Asado</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Al Mojo de Ajo</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Al Ajillo</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Hawaiano</span><span class="price">$165</span></div>
+          <div class="item-row"><span>Vegetariano</span><span class="price">$140</span></div>
+          <div class="item-row"><span>Al Gusto</span><span class="price">Precio variable</span></div>
+          <div class="item-row"><span>Esmeralda</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Gratinado</span><span class="price">$145</span></div>
+          <div class="item-row"><span>A la Mantequilla</span><span class="price">$135</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tacos-quesadillas">
+      <div class="section-header">
+        <span class="section-tag">12</span>
+        <div>
+          <h2>Tacos y Quesadillas</h2>
+          <p>Opciones por pieza o por orden para satisfacer antojos de mar y tortilla.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h4>Tacos</h4>
+          <div class="item-row"><span>Camarón</span><span class="price">$45 / $95</span></div>
+          <div class="item-row"><span>Pulpo</span><span class="price">$45 / $115</span></div>
+          <div class="item-row"><span>Filete</span><span class="price">$35 / $80</span></div>
+          <div class="item-row"><span>Pollo</span><span class="price">$35 / $80</span></div>
+        </article>
+        <article class="card">
+          <h4>Quesadillas</h4>
+          <div class="item-row"><span>Camarón</span><span class="price">$55 / $105</span></div>
+          <div class="item-row"><span>Pulpo</span><span class="price">$55 / $125</span></div>
+          <div class="item-row"><span>Filete</span><span class="price">$40 / $95</span></div>
+          <div class="item-row"><span>Pollo</span><span class="price">$40 / $90</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resto">
+      <div class="section-header">
+        <span class="section-tag">13</span>
+        <div>
+          <h2>Otras especialidades</h2>
+          <p>Desde tortas hasta cortes y platillos que combinan mar y tierra, ideal para todo tipo de comensal.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h4>Tortas y comida mexicana</h4>
+          <div class="item-row"><span>Milanesa</span><span class="price">$45</span></div>
+          <div class="item-row"><span>Filete</span><span class="price">$45</span></div>
+          <div class="item-row"><span>Bistec</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Pollo Asado</span><span class="price">$125</span></div>
+        </article>
+        <article class="card">
+          <h4>Cortes y molcajetes</h4>
+          <div class="item-row"><span>Rib Eye (300 g)</span><span class="price">$255</span></div>
+          <div class="item-row"><span>T-Bone (300 g)</span><span class="price">$255</span></div>
+          <div class="item-row"><span>Arrachera (300 g)</span><span class="price">$205</span></div>
+          <div class="item-row"><span>Molcajete Mar</span><span class="price">$405</span></div>
+          <div class="item-row"><span>Molcajete Mar y Tierra</span><span class="price">$405</span></div>
+        </article>
+        <article class="card" id="especialidades">
+          <h4>Especialidades de la casa</h4>
+          <div class="item-row"><span>Pulpo a la Camarena</span><span class="price">$225</span></div>
+          <div class="item-row"><span>Paleta de Pulpo</span><span class="price">$165</span></div>
+          <div class="item-row"><span>Piña Rellena</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Carpaccio de Atún</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Carpaccio de Salmón</span><span class="price">$185</span></div>
+          <div class="item-row"><span>Aguacate Relleno</span><span class="price">$145</span></div>
+          <div class="item-row"><span>Salmón Asado</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Salmón al Mango</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Salmón a la Diabla</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Salmón al Mojo de Ajo</span><span class="price">$175</span></div>
+          <div class="item-row"><span>Salmón al Gusto</span><span class="price">Precio variable</span></div>
+          <div class="item-row"><span>Alambres de Marlín</span><span class="price">$155</span></div>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="postres">
+      <div class="section-header">
+        <span class="section-tag">14</span>
+        <div>
+          <h2>Postres</h2>
+          <p>Complementa la experiencia con dulces clásicos que cierran la comida con balance y sabor.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="item-row"><span>Paleta Cajeta</span><span class="price">$40</span></div>
+          <div class="item-row"><span>Pastel de Tres Leches</span><span class="price">$45</span></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>Menú digital de Mariscos Camarena — inspirado en la identidad de mar y tradición mexicana.</p>
+    </footer>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const searchInput = document.getElementById('menu-search');
+    const searchButton = document.getElementById('search-btn');
+
+    sections.forEach(section => {
+      const header = section.querySelector('.section-header');
+      header.addEventListener('click', () => {
+        section.classList.toggle('open');
+      });
+    });
+
+    function searchMenu(query) {
+      const normalized = query.trim().toLowerCase();
+      sections.forEach((section, index) => {
+        const title = section.querySelector('h2')?.textContent.toLowerCase() || '';
+        const cardText = Array.from(section.querySelectorAll('.item-row, .card h4, .card h3, .section-header p'))
+          .map(node => node.textContent.toLowerCase())
+          .join(' ');
+        const match = normalized === '' || title.includes(normalized) || cardText.includes(normalized);
+        section.classList.toggle('hidden', !match);
+        if (match) {
+          section.classList.add('open');
+          if (normalized === '' && index !== 0) {
+            section.classList.remove('open');
+          }
+        }
+      });
+    }
+
+    searchButton.addEventListener('click', () => searchMenu(searchInput.value));
+    searchInput.addEventListener('input', () => {
+      if (!searchInput.value.trim()) searchMenu('');
+    });
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        searchMenu(searchInput.value);
+      }
+    });
+
+    document.querySelectorAll('header a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.classList.add('open');
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
